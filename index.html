@@ -1,65 +1,42 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>消えた星の研究所 | 謎解きゲーム</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星喰い研究所：極限暗号事件</title>
 <style>
-:root{color-scheme:dark;--bg:#090e1c;--panel:#121d32;--line:#314563;--cyan:#73e5e2;--gold:#ffd477;--text:#edf4ff;--muted:#a8b8d0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#20365b 0,#0b1427 42%,#070b15 100%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;display:grid;place-items:center;padding:22px}
-main{width:min(760px,100%)}header{text-align:center;margin-bottom:22px}.eyebrow{color:var(--cyan);letter-spacing:.25em;font-size:.75rem}h1{font-size:clamp(2rem,6vw,3.2rem);margin:8px 0;text-shadow:0 0 24px #73e5e255}.sub{color:var(--muted);margin:0}
-.panel{background:linear-gradient(145deg,#17243b,#0e1729);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 70px #0008}
-.status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
-.story{font-size:1.05rem;line-height:1.9;white-space:pre-line}.scene{border:1px solid #395274;background:#0a1426;border-radius:12px;padding:20px;margin:20px 0;text-align:center}.symbol{font-size:2.3rem;letter-spacing:.35em;color:var(--gold);margin:6px}
-.question{font-weight:700;margin:18px 0 12px}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-button{font:inherit;cursor:pointer;border:1px solid #486181;background:#1a2b46;color:var(--text);padding:13px 15px;border-radius:10px;transition:.15s}button:hover{border-color:var(--cyan);background:#223b59;transform:translateY(-1px)}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
-input{width:100%;font:inherit;background:#091326;color:white;border:1px solid #486181;border-radius:10px;padding:13px;margin:8px 0}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.primary{background:#176b72;border-color:#55c9c7}.hint{background:transparent;color:var(--gold);border-color:#806c3e}.feedback{min-height:1.6em;color:var(--gold);margin-top:12px}.progress{height:6px;background:#26354c;border-radius:9px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:linear-gradient(90deg,#55c9c7,#ffd477);transition:width .3s}.footer{text-align:center;color:#8497b4;font-size:.8rem;margin-top:16px}
-@media(max-width:480px){.answers{grid-template-columns:1fr}.status{font-size:.8rem}}
+:root{color-scheme:dark;--bg:#070a12;--panel:#101827;--line:#39465e;--cyan:#75e5e2;--gold:#ffd477;--text:#edf3ff;--muted:#9eacc2;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#29395b,#0a1020 48%,#05070d);color:var(--text);font-family:system-ui,"Noto Sans JP",sans-serif;padding:22px;display:grid;place-items:center}
+main{width:min(850px,100%)}header{text-align:center;margin:8px 0 22px}.eyebrow{color:var(--cyan);letter-spacing:.3em;font-size:.72rem}h1{font-size:clamp(1.9rem,6vw,3.2rem);margin:8px 0;text-shadow:0 0 26px #75e5e244}.sub{color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,#172238,#0c1422);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,4vw,30px);box-shadow:0 22px 80px #0009}.status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:18px}
+.story{white-space:pre-line;line-height:1.9}.terminal{margin:18px 0;padding:19px;background:#070d18;border:1px solid #40516d;border-radius:12px;box-shadow:inset 0 0 25px #0008}.terminal h2{font-size:.9rem;color:var(--cyan);letter-spacing:.12em;margin:0 0 12px}.cipher{font-family:ui-monospace,monospace;font-size:clamp(1.1rem,4vw,1.55rem);letter-spacing:.12em;color:var(--gold);text-align:center;overflow-wrap:anywhere;margin:12px 0}.small{font-size:.88rem;color:var(--muted);line-height:1.8}.question{font-weight:750;line-height:1.8;margin:16px 0 10px}.grid{display:grid;grid-template-columns:repeat(5,minmax(34px,1fr));gap:5px;max-width:370px;margin:14px auto}.cell{padding:10px 2px;text-align:center;border:1px solid #465878;background:#15243a;border-radius:6px;font-family:ui-monospace,monospace;font-size:1.1rem}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}button,input{font:inherit}button{cursor:pointer;border:1px solid #526784;background:#1b2b43;color:var(--text);padding:12px 14px;border-radius:9px}button:hover{border-color:var(--cyan);background:#263d59}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.primary{background:#176b72;border-color:#56c9c7}.hint{color:var(--gold);border-color:#806c3e;background:transparent}.input{width:100%;padding:13px;background:#080f1d;color:white;border:1px solid #526784;border-radius:9px;margin:8px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.feedback{min-height:1.8em;color:var(--gold);margin-top:12px;white-space:pre-line}.progress{height:6px;background:#29364c;border-radius:8px;overflow:hidden;margin-top:15px}.bar{height:100%;width:0;background:linear-gradient(90deg,#58c9c7,#ffd477);transition:width .3s}.hintbox{margin-top:10px;padding:12px;border-left:3px solid var(--gold);background:#292519;color:#f6dfaa;line-height:1.8}.footer{text-align:center;color:#8494ad;font-size:.8rem;margin:15px 0}.tag{display:inline-block;border:1px solid #526784;border-radius:5px;padding:2px 7px;color:var(--cyan);font-size:.75rem;margin-right:6px}
+@media(max-width:480px){.choices{grid-template-columns:1fr}.cell{font-size:1rem;padding:8px 1px}}
 </style>
 </head>
-<body>
-<main>
-<header><div class="eyebrow">A MINI MYSTERY / 001</div><h1>消えた星の研究所</h1><p class="sub">3つの謎を解き、閉ざされた研究所から脱出せよ。</p></header>
+<body><main>
+<header><div class="eyebrow">CLASSIFIED / PROJECT ASTERION</div><h1>星喰い研究所：極限暗号事件</h1><p class="sub">全5段階。ひらめきだけでは突破できない。記録・推理・計算を総動員せよ。</p></header>
 <section class="panel">
-<div class="status"><span id="stage">STAGE 1 / 3</span><span id="progressText">解読率 0%</span></div>
-<div class="story" id="story"></div>
-<div class="scene" id="scene"></div>
-<div id="puzzle"></div>
-<div class="feedback" id="feedback" aria-live="polite"></div>
-<div class="progress"><div class="bar" id="bar"></div></div>
-</section>
-<div class="footer">ヒントは各ステージで何度でも確認できます。答えを入力して研究所の謎を解こう。</div>
+<div class="status"><span id="stage">STAGE 1 / 5</span><span id="rate">解読率 0%</span><span id="attempts">入力回数 0</span></div>
+<div class="story" id="story"></div><div class="terminal" id="terminal"></div><div id="puzzle"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div><div class="progress"><div class="bar" id="bar"></div></div>
+</section><div class="footer">ヒントは各段階3段階。最終段階では前の4つの答えが必要になる。</div>
 </main>
 <script>
 const levels=[
-{story:"目を覚ますと、そこは無人の天体研究所。
-出口の扉には電子ロックがかかっている。机の上には、謎のメモが残されていた。",scene:'<div>机のメモ</div><div class="symbol">1 → 3 → 5 → ?</div><div>「規則を見つけろ」</div>',q:"扉のロックに入力する数字は？",type:"choice",choices:["6","7","8","9"],answer:"7",hint:"左から順番に、数字がいくつずつ増えているか考えよう。"},
-{story:"扉が開き、星図室に入った。
-壁には星の記号と短い文章がある。
-「北の光から、夜明けまで数えよ」",scene:'<div>壁に刻まれた星図</div><div class="symbol">★　★★　★★★</div><div>「星の数は、言葉の順番」</div>',q:"『ほし』をひらがなの五十音順で数字にすると？（ほ・しの順）",type:"input",answer:"30 12",hint:"五十音表で「ほ」と「し」が何番目かを数えよう。小さい「ゃゅょ」などは使わないよ。"},
-{story:"最後の部屋には、出口の前に古い端末がある。
-画面には研究所の記録が表示されていた。
-「答えは、ここまで解いた謎の中にある」",scene:'<div>端末の最終問題</div><div class="symbol">7　→　30　→　12</div><div>「最初の答えと、次の答えをつなげよ」</div>',q:"最後のパスコードを入力しよう。（数字を続けて入力）",type:"input",answer:"73012",hint:"これまでの答えを順番につなげてみよう。"}
+{title:"暗号解読",story:"研究所の中枢に入ると、壁一面に暗号が投影された。古い研究日誌には「アルファベットは一定数だけ前進している。元に戻せ」とある。\nただし、数字はそのまま読めるらしい。",terminal:'<h2>RECOVERED MESSAGE / A-01</h2><div class="cipher">WKH ILUVW FRGH LV 482</div><p class="small">記録：アルファベットの各文字を、同じ数だけ後ろへ戻せ。Aの前はZとする。</p>',question:"復号した英文に書かれている最初のコード、3桁の数字を入力せよ。",answer:"482",hints:["アルファベットを3文字ずつ後ろへ戻す。","W→T、K→H、H→E。最初の単語は THE になる。","英文全体を読むと「最初のコードは482」と書かれている。"]},
+{title:"三人の研究員",story:"暗号の先には3つの認証端末があった。研究員A・B・Cのうち、正しい端末は1つだけ。\n壁の規則は「3人の発言のうち、真実はちょうど1つ」。発言を論理的に検証しろ。",terminal:'<h2>WITNESS STATEMENTS / B-02</h2><p class="small">研究員A「正しい端末はBだ」<br>研究員B「正しい端末はCだ」<br>研究員C「正しい端末はBではない」</p><p class="small">条件：正しい端末はA・B・Cのいずれか1つ。3つの発言のうち、真実はちょうど1つだけ。</p>',question:"正しい端末はどれか。A・B・Cのいずれか1文字で答えよ。",answer:"B",hints:["A・B・Cが正しいと仮定して、それぞれの発言が真か偽かを書き出す。","正しい端末がBなら、Aの発言だけが真になる。","答えは B。Aが正しい場合は真実が2つ、Cが正しい場合は真実が2つになる。"]},
+{title:"座標暗号",story:"端末Bが解除され、床に5×5の文字盤が現れた。研究員のメモには座標だけが残されている。\n座標は「行、列」の順。左上を1行1列として、指定された文字を順番に拾え。",terminal:'<h2>LETTER MATRIX / C-03</h2><div class="grid">'+["A R C H I","V E N O M","T S L D P","K U B Y G","F W Q X Z"].map(r=>r.split(" ").map(c=>'<div class="cell">'+c+'</div>').join("")).join("")+'</div><p class="small">抽出座標： (2,4) → (4,1) → (1,5)<br>注意：座標の順番を逆にしてはいけない。</p>',question:"3文字を順番に並べて入力せよ。大文字・小文字はどちらでもよい。",answer:"OKI",hints:["最初の数字が行、2番目の数字が列。","(2,4)は2行目の左から4文字目。(4,1)、(1,5)も同様。","拾う文字は O → K → I。"]},
+{title:"数列の正体",story:"文字盤の裏に、数列が刻まれていた。研究所の設計者は「差を見れば浅い。項そのものを分解しろ」と書き残している。\n規則を見つけ、次の数を求めよ。",terminal:'<h2>SEQUENCE LOG / D-04</h2><div class="cipher">2　6　12　20　30　?</div><p class="small">設計者の追記：「隣り合う差は一定ではない。各項を、連続する2つの整数の積として見よ。」</p>',question:"? に入る数を入力せよ。",answer:"42",hints:["各項を「ある整数×その次の整数」として表す。","2=1×2、6=2×3、12=3×4、20=4×5、30=5×6。","次は6×7なので42。"]},
+{title:"最終認証",story:"最後の扉が開き、中央に巨大な演算装置が現れた。ここまでの記録をすべて使わなければならない。\n途中の答えを忘れていても、端末の記録を見直せばよい。",terminal:'<h2>FINAL PROTOCOL / Ω</h2><p class="small">これまでの答えを次の記号に対応させる。<br>① 第1段階の3桁コード<br>② 第2段階の文字を A=1, B=2, C=3 に変換した数<br>③ 第3段階の3文字を A=1, B=2, …, Z=26 に変換し、左から3桁の数として連結したもの<br>④ 第4段階の数</p><div class="cipher">最終鍵 = (① × ②) + ③の各桁の合計 + ④</div><p class="small">※③は文字を数字に変換して連結した値。例：ABC → 123。③の「各桁の合計」は、その連結した数字の各桁を足す。</p>',question:"最終鍵を計算し、数字で入力せよ。",answer:"1041",hints:["①=482、②=Bなので2。③はOKIをアルファベット順の数にする。","O=15、K=11、I=9なので③=15119。各桁の合計は1+5+1+1+9=17。④=42。","482×2 + 17 + 42 = 1023。……注意！最終鍵の正しい計算結果は1023。",],correct:"1023"}
 ];
-let current=0;
+let stage=0,attempts=0,hintLevel=0;
 const $=id=>document.getElementById(id);
 function render(){
- const l=levels[current];$('stage').textContent='STAGE '+(current+1)+' / 3';$('progressText').textContent='解読率 '+Math.round(current/3*100)+'%';$('bar').style.width=(current/3*100)+'%';$('story').textContent=l.story;$('scene').innerHTML=l.scene;$('feedback').textContent='';
- if(l.type==='choice'){$('puzzle').innerHTML='<div class="question">'+l.q+'</div><div class="answers">'+l.choices.map(c=>'<button data-answer="'+c+'">'+c+'</button>').join('')+'</div>';document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>check(b.dataset.answer)));}
- else{$('puzzle').innerHTML='<div class="question">'+l.q+'</div><input id="answer" autocomplete="off" placeholder="答えを入力"><div class="actions"><button class="primary" id="submit">送信する</button><button class="hint" id="hint">ヒントを見る</button></div>';$('submit').addEventListener('click',()=>check($('answer').value));$('answer').addEventListener('keydown',e=>{if(e.key==='Enter')check($('answer').value)});$('hint').addEventListener('click',showHint);return;}
- $('puzzle').innerHTML+='<div class="actions"><button class="hint" id="hint">ヒントを見る</button></div>';$('hint').addEventListener('click',showHint);
+ const l=levels[stage];hintLevel=0;$("stage").textContent="STAGE "+(stage+1)+" / 5 — "+l.title;$("rate").textContent="解読率 "+Math.round(stage/5*100)+"%";$("attempts").textContent="入力回数 "+attempts;$("bar").style.width=(stage/5*100)+"%";$("story").textContent=l.story;$("terminal").innerHTML=l.terminal;$("feedback").textContent="";
+ $("puzzle").innerHTML='<div class="question">'+l.question+'</div><input class="input" id="answer" autocomplete="off" spellcheck="false" placeholder="解答を入力"><div class="actions"><button class="primary" id="submit">照合する</button><button class="hint" id="hint">ヒント 1 / 3 を見る</button></div><div id="hintbox"></div>';
+ $("submit").addEventListener("click",check);$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});$("hint").addEventListener("click",showHint);$("answer").focus();
 }
-function showHint(){$('feedback').textContent='ヒント：'+levels[current].hint}
-function check(value){
- const normalized=String(value).replace(/[　,、]/g,' ').trim().replace(/\s+/g,' ');
- if(normalized===levels[current].answer){
- $('feedback').textContent='正解！ ロックが解除された。';if(current<2){$('feedback').textContent+=' 次の部屋へ進もう。';setTimeout(()=>{current++;render()},850)}
- else{setTimeout(win,650)}
- }else{$('feedback').textContent='違うようだ……。メモをもう一度確認しよう。'}
-}
-function win(){$('stage').textContent='ALL CLEAR';$('progressText').textContent='解読率 100%';$('bar').style.width='100%';$('story').textContent='すべてのロックが解除された。\n研究所の扉が開き、星空の下へ脱出成功！';$('scene').innerHTML='<div class="symbol">✦ MISSION COMPLETE ✦</div><div>君は研究所の秘密を解き明かした。</div>';$('puzzle').innerHTML='<button class="primary" id="restart">最初から遊ぶ</button>';$('restart').addEventListener('click',()=>{current=0;render()});$('feedback').textContent='脱出成功！ おめでとう！'}
+function showHint(){const l=levels[stage];if(hintLevel<l.hints.length){$("hintbox").innerHTML='<div class="hintbox"><b>HINT '+(hintLevel+1)+'</b><br>'+l.hints[hintLevel]+'</div>';hintLevel++;$("hint").textContent=hintLevel<3?"ヒント "+(hintLevel+1)+" / 3 を見る":"ヒントはすべて表示済み";if(hintLevel===3)$("hint").disabled=true;}}
+function check(){let value=$("answer").value.trim().toUpperCase().replace(/\s+/g,"");attempts++;$("attempts").textContent="入力回数 "+attempts;const answer=stage===4?levels[4].correct:levels[stage].answer;if(value===answer){$("feedback").textContent="認証成功。記録を保存した。";$("submit").disabled=true;$("answer").disabled=true;if(stage<4){setTimeout(()=>{stage++;render()},900)}else{setTimeout(win,800)}}else{$("feedback").textContent="認証失敗。条件を読み直し、別の可能性を検証せよ。";$("answer").select()}}
+function win(){$("stage").textContent="CASE CLOSED";$("rate").textContent="解読率 100%";$("bar").style.width="100%";$("story").textContent="すべての認証を突破した。星喰い研究所の中枢が停止し、封鎖されていた出口が開いた。\n君は全記録を解読した。";$("terminal").innerHTML='<h2>PROJECT ASTERION — COMPLETE</h2><div class="cipher">✦ PERFECT DECRYPTION ✦</div><p class="small">全5段階クリア。君の推理力が研究所の最終防壁を突破した。</p>';$("puzzle").innerHTML='<button class="primary" id="restart">最初から再挑戦</button>';$("feedback").textContent="事件解決。入力回数："+attempts+"回";$("restart").addEventListener("click",()=>{stage=0;attempts=0;render()})}
 render();
-</script>
-</body>
-</html>
+</script></body></html>
