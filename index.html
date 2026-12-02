@@ -1,67 +1,52 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>星喰い研究所：極限暗号事件</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>星喰い研究所 - 8bit探索謎解き</title>
 <style>
-:root{color-scheme:dark;--bg:#101820;--panel:#18252b;--line:#a2a18a;--green:#9bbc0f;--lime:#c4d86a;--amber:#e0bd72;--text:#e8e4c9;--muted:#a7b49a}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background-color:#101820;background-image:linear-gradient(90deg,#ffffff06 1px,transparent 1px),linear-gradient(#ffffff06 1px,transparent 1px);background-size:8px 8px;color:var(--text);font-family:"Courier New",monospace;padding:18px;display:grid;place-items:center;image-rendering:pixelated}
-main{width:min(850px,100%)}
-header{text-align:center;margin:8px 0 20px}
-.eyebrow{color:var(--green);letter-spacing:.22em;font-size:.75rem;text-shadow:2px 2px #000}
-h1{font-size:clamp(1.55rem,5vw,2.7rem);line-height:1.35;margin:9px 0;color:#f4e8b0;text-shadow:3px 3px #3d4935,5px 5px #000;letter-spacing:.04em}
-.sub{color:var(--muted);margin:0;font-size:.85rem}
-.panel{position:relative;background:var(--panel);border:4px double var(--line);padding:clamp(14px,3vw,25px);box-shadow:8px 8px 0 #05090c}
-.panel:after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0px,#0000 3px,#00000012 4px);opacity:.65}
-.status{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;color:var(--green);font-size:.8rem;border-bottom:2px dashed #69775c;padding-bottom:12px;margin-bottom:17px}
-.story{white-space:pre-line;line-height:1.9;font-size:.95rem;color:#e6e2c9}
-.terminal{margin:17px 0;padding:17px;background:#0b1518;border:3px solid #73805d;box-shadow:inset 0 0 0 3px #26352b,4px 4px 0 #05090c}
-.terminal h2{font-size:.8rem;color:var(--green);letter-spacing:.1em;margin:0 0 12px}
-.cipher{font-family:"Courier New",monospace;font-weight:bold;font-size:clamp(1.05rem,4vw,1.5rem);letter-spacing:.1em;color:var(--amber);text-align:center;overflow-wrap:anywhere;margin:14px 0;text-shadow:2px 2px #5a4224}
-.small{font-size:.85rem;color:#b7c1a5;line-height:1.85}
-.question{font-weight:bold;line-height:1.8;margin:16px 0 10px;color:#f4e8b0}
-.grid{display:grid;grid-template-columns:repeat(5,minmax(34px,1fr));gap:3px;max-width:370px;margin:14px auto}
-.cell{padding:10px 2px;text-align:center;border:2px solid #8d9871;background:#26372b;color:#dce7a1;font-family:"Courier New",monospace;font-size:1.1rem;box-shadow:2px 2px 0 #080e0b}
-button,input{font:inherit}
-button{cursor:pointer;border:3px solid #b3b48c;background:#354632;color:#f3edcf;padding:11px 13px;box-shadow:3px 3px 0 #05090c;border-radius:0}
-button:hover{background:#52683b;color:#fff8c9;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #05090c}
-button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #05090c}
-button:focus-visible,input:focus-visible{outline:3px dashed var(--amber);outline-offset:3px}
-.primary{background:#526b32;border-color:#c4d86a;color:#fff8d0}
-.input{width:100%;padding:12px;background:#080f10;color:#e5f1b2;border:3px solid #82916a;border-radius:0;margin:8px 0;box-shadow:inset 3px 3px #020606}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.feedback{min-height:1.8em;color:var(--amber);margin-top:13px;white-space:pre-line;font-size:.9rem}
-.progress{height:12px;background:#080f10;border:2px solid #75835f;overflow:hidden;margin-top:15px}
-.bar{height:100%;width:0;background:repeating-linear-gradient(90deg,#9bbc0f 0 8px,#789b0b 8px 10px);transition:width .3s}
-.footer{text-align:center;color:#8e9c82;font-size:.75rem;margin:15px 0}
-@media(max-width:480px){.cell{font-size:1rem;padding:8px 1px}.story{font-size:.88rem}}
-</style>
-</head>
-<body><main>
-<header><div class="eyebrow">★ 8-BIT MYSTERY ADVENTURE ★</div><h1>星喰い研究所<br>〜極限暗号事件〜</h1><p class="sub">レトロな研究所を探索し、5つの謎を解き明かせ！</p></header>
-<section class="panel">
-<div class="status"><span id="stage">STAGE 1 / 5</span><span id="rate">解読率 0%</span><span id="attempts">入力回数 0</span></div>
-<div class="story" id="story"></div><div class="terminal" id="terminal"></div><div id="puzzle"></div>
-<div class="feedback" id="feedback" aria-live="polite"></div><div class="progress"><div class="bar" id="bar"></div></div>
-</section><div class="footer">NO HINTS / CONTINUE YOUR INVESTIGATION</div>
-</main>
+:root{color-scheme:dark;--green:#9bbc0f;--lime:#c4d86a;--amber:#e0bd72;--text:#e8e4c9}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#101820;color:var(--text);font-family:"Courier New",monospace;padding:14px;display:grid;place-items:center}main{width:min(960px,100%)}header{text-align:center;margin:8px 0 16px}.eyebrow{color:var(--green);letter-spacing:.2em;font-size:.75rem}h1{font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.3;color:#f4e8b0;text-shadow:3px 3px #3d4935;margin:8px 0}.sub{color:#a7b49a;font-size:.82rem}.panel{background:#18252b;border:4px double #9aa184;padding:clamp(12px,3vw,22px);box-shadow:7px 7px #05090c}.status{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--green);font-size:.78rem;border-bottom:2px dashed #69775c;padding-bottom:10px;margin-bottom:14px}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.room{background:#26372b;border:3px solid #82916a;padding:14px;min-height:230px}.roomname{color:var(--lime);font-weight:bold}.roomart{height:100px;background:#17251e;border:2px solid #61724e;display:grid;place-items:center;font-size:3.3rem;margin:10px 0}.roomdesc{font-size:.82rem;line-height:1.7;min-height:48px}.objects,.roomnav{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}button{font:inherit;cursor:pointer;border:3px solid #b3b48c;background:#354632;color:#f3edcf;padding:9px;box-shadow:3px 3px #05090c;border-radius:0;font-size:.8rem}button:hover{background:#52683b}button:disabled{opacity:.4}.side{display:flex;flex-direction:column;gap:10px}.box{border:2px solid #75835f;background:#0b1518;padding:11px}.box h2,.puzzles h2{font-size:.8rem;color:var(--green);margin:0 0 8px}.roomnav button.active{background:#667d36;border-color:#d0df8b}.journal{font-size:.75rem;line-height:1.8;color:#c6d1b0;max-height:190px;overflow:auto}.found{color:var(--amber)}.puzzles{margin-top:14px;border-top:2px dashed #69775c;padding-top:12px}.puzzlelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.puzzle{border:2px solid #6e7b5d;background:#111d19;padding:10px}.puzzle.solved{border-color:var(--green);background:#202d18}.puzzle h3{font-size:.8rem;color:#e6dba8;margin:0 0 7px}.puzzle p{font-size:.76rem;line-height:1.65;color:#c3cdb2;margin:5px 0}.cipher{font-weight:bold;color:var(--amber);text-align:center;font-size:1rem;overflow-wrap:anywhere;margin:9px 0}.input{width:100%;padding:9px;background:#080f10;color:#e5f1b2;border:2px solid #82916a;border-radius:0;margin:5px 0;font:inherit}.puzzle button{width:100%;margin-top:5px}.matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;max-width:210px;margin:8px auto}.cell{border:1px solid #83916c;background:#26372b;text-align:center;padding:5px;color:#e0e9ac}.feedback{min-height:1.5em;color:var(--amber);font-size:.8rem;margin-top:10px}.footer{text-align:center;color:#8e9c82;font-size:.72rem;margin:13px 0}
+@media(max-width:680px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.puzzlelist{grid-template-columns:1fr}.roomart{height:80px}}
+</style></head><body><main>
+<header><div class="eyebrow">★ 8-BIT MYSTERY ADVENTURE ★</div><h1>星喰い研究所<br>〜消えた天文博士〜</h1><p class="sub">探索して手がかりを発見し、複数の謎を好きな順番で解き明かせ。</p></header>
+<section class="panel"><div class="status"><span id="locationLabel">LOCATION：研究所入口</span><span id="progressLabel">発見 0 / 4　解明 0 / 4</span><span id="attemptLabel">入力 0回</span></div>
+<div class="layout"><section class="room"><div class="roomname" id="roomName">■ 研究所入口</div><div class="roomart" id="roomArt">🏚️ 🚪</div><div class="roomdesc" id="roomDesc">長い間、誰も入っていない研究所。正面の扉は固く閉ざされている。まずは周囲を調べてみよう。</div><div class="objects" id="objects"></div></section>
+<aside class="side"><div class="box"><h2>AREA MAP</h2><div class="roomnav" id="roomNav"></div></div><div class="box"><h2>RESEARCH NOTE</h2><div class="journal" id="journal">まだ記録はない。部屋の中を調べよう。</div></div></aside></div>
+<div class="puzzles"><h2>■ 発見した謎 — 好きな順番で挑戦可能</h2><div class="puzzlelist" id="puzzleList"><p>謎はまだ見つかっていない。まずは部屋を探索しよう。</p></div></div><div class="feedback" id="feedback" aria-live="polite"></div></section>
+<div class="footer">NO HINTS / 探索で手がかりを発見せよ / 謎を解く順番は自由</div></main>
 <script>
-const levels=[
-{title:"暗号解読",story:"研究所の中枢に入ると、壁一面に暗号が投影された。古い研究日誌には「アルファベットは一定数だけ前進している。元に戻せ」とある。\nただし、数字はそのまま読めるらしい。",terminal:'<h2>RECOVERED MESSAGE / A-01</h2><div class="cipher">WKH ILUVW FRGH LV 482</div><p class="small">記録：アルファベットの各文字を、同じ数だけ後ろへ戻せ。Aの前はZとする。</p>',question:"復号した英文に書かれている最初のコード、3桁の数字を入力せよ。",answer:"482"},
-{title:"三人の研究員",story:"暗号の先には3つの認証端末があった。研究員A・B・Cのうち、正しい端末は1つだけ。\n壁の規則は「3人の発言のうち、真実はちょうど1つ」。発言を論理的に検証しろ。",terminal:'<h2>WITNESS STATEMENTS / B-02</h2><p class="small">研究員A「正しい端末はBだ」<br>研究員B「正しい端末はCだ」<br>研究員C「正しい端末はCだ」</p><p class="small">条件：正しい端末はA・B・Cのいずれか1つ。3つの発言のうち、真実はちょうど1つだけ。</p>',question:"正しい端末はどれか。A・B・Cのいずれか1文字で答えよ。",answer:"B"},
-{title:"座標暗号",story:"端末Bが解除され、床に5×5の文字盤が現れた。研究員のメモには座標だけが残されている。\n座標は「行、列」の順。左上を1行1列として、指定された文字を順番に拾え。",terminal:'<h2>LETTER MATRIX / C-03</h2><div class="grid">'+["A R C H I","V E N O M","T S L D P","K U B Y G","F W Q X Z"].map(r=>r.split(" ").map(c=>'<div class="cell">'+c+'</div>').join("")).join("")+'</div><p class="small">抽出座標： (2,4) → (4,1) → (1,5)<br>注意：座標の順番を逆にしてはいけない。</p>',question:"3文字を順番に並べて入力せよ。大文字・小文字はどちらでもよい。",answer:"OKI"},
-{title:"数列の正体",story:"文字盤の裏に、数列が刻まれていた。研究所の設計者は「差を見れば浅い。項そのものを分解しろ」と書き残している。\n規則を見つけ、次の数を求めよ。",terminal:'<h2>SEQUENCE LOG / D-04</h2><div class="cipher">2　6　12　20　30　?</div><p class="small">設計者の追記：「隣り合う差は一定ではない。各項を、連続する2つの整数の積として見よ。」</p>',question:"? に入る数を入力せよ。",answer:"42"},
-{title:"最終認証",story:"最後の扉が開き、中央に巨大な演算装置が現れた。ここまでの記録をすべて使わなければならない。\n途中の答えを忘れていても、端末の記録を見直せばよい。",terminal:'<h2>FINAL PROTOCOL / Ω</h2><p class="small">これまでの答えを次の記号に対応させる。<br>① 第1段階の3桁コード<br>② 第2段階の文字を A=1, B=2, C=3 に変換した数<br>③ 第3段階の3文字を A=1, B=2, …, Z=26 に変換し、左から3桁の数として連結したもの<br>④ 第4段階の数</p><div class="cipher">最終鍵 = (① × ②) + ③の各桁の合計 + ④</div><p class="small">※③は文字を数字に変換して連結した値。例：ABC → 123。③の「各桁の合計」は、その連結した数字の各桁を足す。</p>',question:"最終鍵を計算し、数字で入力せよ。",answer:"1041",correct:"1023"}
-];
-let stage=0,attempts=0;
-const $=id=>document.getElementById(id);
+const rooms={
+entrance:{name:"研究所入口",art:"🏚️ 🚪",desc:"長い間、誰も入っていない研究所。正面の扉は固く閉ざされている。まずは周囲を調べてみよう。",objects:[
+{id:"desk",label:"古い机を調べる",once:true,action(){discover("cipher");state.keys.brass=true;log("机の引き出しから暗号文と真ちゅうの鍵を見つけた。")}},
+{id:"clock",label:"止まった時計を見る",once:true,action(){state.notes.clock=true;log("時計の裏に「博士は星を4つの順で記録した」と彫られている。")}}]},
+archive:{name:"資料室",art:"📚 🗄️",desc:"古い書類と研究員の記録が散乱している。棚の奥に不自然な資料がある。",objects:[
+{id:"files",label:"研究員の報告書",once:true,action(){discover("logic");log("3人の研究員が残した証言を発見した。")}},
+{id:"drawer",label:"地図の引き出し",once:true,action(){discover("grid");log("引き出しの底に5×5の文字盤と座標のメモが隠されていた。")}},
+{id:"card",label:"棚の奥を探す",once:true,action(){state.keys.card=true;log("観測室のカードキーを発見した。")}}]},
+observatory:{name:"観測室",art:"🔭 ✦ ☾",desc:"巨大な望遠鏡が天井を向いている。博士が最後に見ていた記録が残っている。",objects:[
+{id:"telescope",label:"望遠鏡を調べる",once:true,action(){discover("sequence");log("接眼部に数列の記録が挟まっていた。")}},
+{id:"star",label:"星図を調べる",once:true,action(){state.notes.star=true;log("星図の端に「見つけた記録を照らし合わせよ」と書かれている。")}}]},
+control:{name:"中央制御室",art:"🖥️ 🔒",desc:"研究所の最深部。中央端末は4つの研究記録が解読されるまでロックされている。",objects:[
+{id:"terminal",label:"中央端末を調べる",once:false,action(){if(solvedCount()===4){state.finalOpen=true;log("最終認証端末が起動した。")}else log("端末はロック中。4つの謎をすべて解読しよう。")}}]}
+};
+const puzzles={
+cipher:{title:"A：暗号文",source:"机の引き出し",body:'<p>紙切れには次の文がある。</p><div class="cipher">WKH ILUVW FRGH LV 482</div><p>「アルファベットは一定数だけ前進している。元に戻せ。Aの前はZとする」</p><p>復号した英文に書かれている3桁のコードは？</p>',answer:"482"},
+logic:{title:"B：3人の証言",source:"研究員の報告書",body:'<p>正しい端末はA・B・Cのどれか1つ。</p><p>A「正しい端末はBだ」<br>B「正しい端末はCだ」<br>C「正しい端末はCだ」</p><p>3人の発言のうち、真実はちょうど1つ。正しい端末を答えよ。</p>',answer:"B"},
+grid:{title:"C：文字盤の座標",source:"地図の引き出し",body:'<p>座標は「行、列」の順。左上を1行1列として指定の文字を順に拾え。</p><div class="matrix">'+["A R C H I","V E N O M","T S L D P","K U B Y G","F W Q X Z"].map(r=>r.split(" ").map(x=>'<div class="cell">'+x+'</div>').join("")).join("")+'</div><p>抽出座標：(2,4) → (4,1) → (1,5)</p><p>取り出した3文字は？</p>',answer:"OKI"},
+sequence:{title:"D：博士の数列",source:"望遠鏡",body:'<p>観測記録に残された数列。</p><div class="cipher">2　6　12　20　30　?</div><p>「各項を、連続する2つの整数の積として見よ」</p><p>? に入る数は？</p>',answer:"42"}
+};
+const state={room:"entrance",found:{},solved:{},seen:{},keys:{brass:false,card:false},notes:{},finalOpen:false,attempts:0,won:false};
+const $=id=>document.getElementById(id);function log(t){$("feedback").textContent=t}
+function discover(id){state.found[id]=true}
+function solvedCount(){return Object.values(state.solved).filter(Boolean).length}
+function foundCount(){return Object.values(state.found).filter(Boolean).length}
+function inspect(id){const obj=Object.values(rooms).flatMap(r=>r.objects).find(o=>o.id===id);if(!obj)return;if(obj.once&&state.seen[id]){log("ここはもう調べた。");return}if(obj.once)state.seen[id]=true;obj.action();render()}
+function enterRoom(id){if(id==="archive"&&!state.keys.brass){log("鍵がかかっている。入口で鍵を探そう。");return}if(id==="observatory"&&!state.keys.card){log("カードキーが必要だ。資料室を調べよう。");return}if(id==="control"&&solvedCount()<4){log("制御室への隔壁が閉じている。4つの謎を解読しよう。");return}state.room=id;log("");render()}
 function render(){
- const l=levels[stage];$("stage").textContent="STAGE "+(stage+1)+" / 5 — "+l.title;$("rate").textContent="解読率 "+Math.round(stage/5*100)+"%";$("attempts").textContent="入力回数 "+attempts;$("bar").style.width=(stage/5*100)+"%";$("story").textContent=l.story;$("terminal").innerHTML=l.terminal;$("feedback").textContent="";
- $("puzzle").innerHTML='<div class="question">'+l.question+'</div><input class="input" id="answer" autocomplete="off" spellcheck="false" placeholder="解答を入力"><div class="actions"><button class="primary" id="submit">照合する</button></div>';
- $("submit").addEventListener("click",check);$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});$("answer").focus();
+const r=rooms[state.room];$("locationLabel").textContent="LOCATION："+r.name;$("roomName").textContent="■ "+r.name;$("roomArt").textContent=r.art;$("roomDesc").textContent=r.desc;$("progressLabel").textContent="発見 "+foundCount()+" / 4　解明 "+solvedCount()+" / 4";$("attemptLabel").textContent="入力 "+state.attempts+"回";
+$("objects").innerHTML=r.objects.map(o=>'<button '+(o.once&&state.seen[o.id]?'disabled':'')+' onclick="inspect(\''+o.id+'\')">'+o.label+'</button>').join("");
+const nav=[["entrance","入口"],["archive","資料室"],["observatory","観測室"],["control","制御室"]];$("roomNav").innerHTML=nav.map(([id,label])=>'<button class="'+(state.room===id?'active':'')+'" onclick="enterRoom(\''+id+'\')">'+label+((id==="archive"&&!state.keys.brass)||(id==="observatory"&&!state.keys.card)||(id==="control"&&solvedCount()<4)?" 🔒":"")+'</button>').join("");
+let notes=[];if(state.keys.brass)notes.push("真ちゅうの鍵");if(state.keys.card)notes.push("観測室カードキー");if(state.notes.clock)notes.push("時計の刻印");if(state.notes.star)notes.push("博士の最後のメッセージ");$("journal").innerHTML=(notes.length?notes.join("<br>"):"まだ記録はない。")+'<hr style="border-color:#40513b">'+Object.keys(puzzles).map(id=>(state.found[id]?(state.solved[id]?"✓ ":"◆ "):"？ ")+puzzles[id].title+(state.found[id]?(state.solved[id]?" <span class=\"found\">解読済</span>":" <span class=\"found\">未解読</span>"):" 未発見")).join("<br>");
+$("puzzleList").innerHTML=Object.keys(puzzles).filter(id=>state.found[id]).map(id=>{const p=puzzles[id];return '<article class="puzzle '+(state.solved[id]?'solved':'')+'"><h3>'+(state.solved[id]?'✓ ':'◆ ')+p.title+'</h3><p>発見場所：'+p.source+'</p>'+p.body+(state.solved[id]?'<p class="found">解読成功！</p>':'<input class="input" id="ans_'+id+'" placeholder="答えを入力"><button onclick="submitPuzzle(\''+id+'\')">この謎を解く</button>')+'</article>'}).join("")||'<p>謎はまだ見つかっていない。まずは部屋を探索しよう。</p>';
+if(state.finalOpen){$("puzzleList").innerHTML+='<article class="puzzle" style="grid-column:1/-1;border-color:#d5bd70"><h3>★ FINAL：博士の最終暗号</h3><p>① 暗号文の3桁コード<br>② 証言の答え。A=1、B=2、C=3<br>③ 文字盤の3文字をA=1、B=2、…、Z=26に変換して連結し、その各桁を合計<br>④ 数列の次の数</p><div class="cipher">最終鍵 = (① × ②) + ③の各桁の合計 + ④</div>'+(state.won?'<p class="found">★ 脱出成功！博士の秘密を解き明かした！</p>':'<input class="input" id="finalAnswer" placeholder="最終鍵を入力"><button onclick="submitFinal()">最終認証</button>')+'</article>'}
 }
-function check(){let value=$("answer").value.trim().toUpperCase().replace(/\s+/g,"");attempts++;$("attempts").textContent="入力回数 "+attempts;const answer=stage===4?levels[4].correct:levels[stage].answer;if(value===answer){$("feedback").textContent="認証成功。記録を保存した。";$("submit").disabled=true;$("answer").disabled=true;if(stage<4){setTimeout(()=>{stage++;render()},900)}else{setTimeout(win,800)}}else{$("feedback").textContent="認証失敗。条件を読み直し、別の可能性を検証せよ。";$("answer").select()}}
-function win(){$("stage").textContent="CASE CLOSED";$("rate").textContent="解読率 100%";$("bar").style.width="100%";$("story").textContent="すべての認証を突破した。星喰い研究所の中枢が停止し、封鎖されていた出口が開いた。\n君は全記録を解読した。";$("terminal").innerHTML='<h2>GAME CLEAR — CONGRATULATIONS</h2><div class="cipher">✦ PERFECT DECRYPTION ✦</div><p class="small">全5段階クリア。君の推理力が研究所の最終防壁を突破した。</p>';$("puzzle").innerHTML='<button class="primary" id="restart">最初から再挑戦</button>';$("feedback").textContent="事件解決。入力回数："+attempts+"回";$("restart").addEventListener("click",()=>{stage=0;attempts=0;render()})}
+function submitPuzzle(id){if(state.solved[id])return;const el=$("ans_"+id);if(!el)return;const value=el.value.trim().toUpperCase().replace(/\s+/g,"");state.attempts++;if(value===puzzles[id].answer){state.solved[id]=true;log(puzzles[id].title+"を解読した！ほかの謎も好きな順番で挑戦できる。")}else log("違うようだ。記録と条件をもう一度読み直そう。");render()}
+function submitFinal(){const el=$("finalAnswer");if(!el)return;state.attempts++;if(el.value.trim()==="1023"){state.won=true;log("全記録の解読に成功！研究所の出口が開いた！")}else log("最終認証失敗。4つの記録を照合し直そう。");render()}
 render();
 </script></body></html>
