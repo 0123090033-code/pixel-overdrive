@@ -4,21 +4,47 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>星喰い研究所：極限暗号事件</title>
 <style>
-:root{color-scheme:dark;--bg:#070a12;--panel:#101827;--line:#39465e;--cyan:#75e5e2;--gold:#ffd477;--text:#edf3ff;--muted:#9eacc2;--red:#ff8585}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#29395b,#0a1020 48%,#05070d);color:var(--text);font-family:system-ui,"Noto Sans JP",sans-serif;padding:22px;display:grid;place-items:center}
-main{width:min(850px,100%)}header{text-align:center;margin:8px 0 22px}.eyebrow{color:var(--cyan);letter-spacing:.3em;font-size:.72rem}h1{font-size:clamp(1.9rem,6vw,3.2rem);margin:8px 0;text-shadow:0 0 26px #75e5e244}.sub{color:var(--muted);margin:0}
-.panel{background:linear-gradient(145deg,#172238,#0c1422);border:1px solid var(--line);border-radius:16px;padding:clamp(17px,4vw,30px);box-shadow:0 22px 80px #0009}.status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.85rem;border-bottom:1px solid var(--line);padding-bottom:13px;margin-bottom:18px}
-.story{white-space:pre-line;line-height:1.9}.terminal{margin:18px 0;padding:19px;background:#070d18;border:1px solid #40516d;border-radius:12px;box-shadow:inset 0 0 25px #0008}.terminal h2{font-size:.9rem;color:var(--cyan);letter-spacing:.12em;margin:0 0 12px}.cipher{font-family:ui-monospace,monospace;font-size:clamp(1.1rem,4vw,1.55rem);letter-spacing:.12em;color:var(--gold);text-align:center;overflow-wrap:anywhere;margin:12px 0}.small{font-size:.88rem;color:var(--muted);line-height:1.8}.question{font-weight:750;line-height:1.8;margin:16px 0 10px}.grid{display:grid;grid-template-columns:repeat(5,minmax(34px,1fr));gap:5px;max-width:370px;margin:14px auto}.cell{padding:10px 2px;text-align:center;border:1px solid #465878;background:#15243a;border-radius:6px;font-family:ui-monospace,monospace;font-size:1.1rem}.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}button,input{font:inherit}button{cursor:pointer;border:1px solid #526784;background:#1b2b43;color:var(--text);padding:12px 14px;border-radius:9px}button:hover{border-color:var(--cyan);background:#263d59}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.primary{background:#176b72;border-color:#56c9c7}.input{width:100%;padding:13px;background:#080f1d;color:white;border:1px solid #526784;border-radius:9px;margin:8px 0}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.feedback{min-height:1.8em;color:var(--gold);margin-top:12px;white-space:pre-line}.progress{height:6px;background:#29364c;border-radius:8px;overflow:hidden;margin-top:15px}.bar{height:100%;width:0;background:linear-gradient(90deg,#58c9c7,#ffd477);transition:width .3s}.footer{text-align:center;color:#8494ad;font-size:.8rem;margin:15px 0}.tag{display:inline-block;border:1px solid #526784;border-radius:5px;padding:2px 7px;color:var(--cyan);font-size:.75rem;margin-right:6px}
-@media(max-width:480px){.choices{grid-template-columns:1fr}.cell{font-size:1rem;padding:8px 1px}}
+:root{color-scheme:dark;--bg:#101820;--panel:#18252b;--line:#a2a18a;--green:#9bbc0f;--lime:#c4d86a;--amber:#e0bd72;--text:#e8e4c9;--muted:#a7b49a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background-color:#101820;background-image:linear-gradient(90deg,#ffffff06 1px,transparent 1px),linear-gradient(#ffffff06 1px,transparent 1px);background-size:8px 8px;color:var(--text);font-family:"Courier New",monospace;padding:18px;display:grid;place-items:center;image-rendering:pixelated}
+main{width:min(850px,100%)}
+header{text-align:center;margin:8px 0 20px}
+.eyebrow{color:var(--green);letter-spacing:.22em;font-size:.75rem;text-shadow:2px 2px #000}
+h1{font-size:clamp(1.55rem,5vw,2.7rem);line-height:1.35;margin:9px 0;color:#f4e8b0;text-shadow:3px 3px #3d4935,5px 5px #000;letter-spacing:.04em}
+.sub{color:var(--muted);margin:0;font-size:.85rem}
+.panel{position:relative;background:var(--panel);border:4px double var(--line);padding:clamp(14px,3vw,25px);box-shadow:8px 8px 0 #05090c}
+.panel:after{content:"";pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0px,#0000 3px,#00000012 4px);opacity:.65}
+.status{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;color:var(--green);font-size:.8rem;border-bottom:2px dashed #69775c;padding-bottom:12px;margin-bottom:17px}
+.story{white-space:pre-line;line-height:1.9;font-size:.95rem;color:#e6e2c9}
+.terminal{margin:17px 0;padding:17px;background:#0b1518;border:3px solid #73805d;box-shadow:inset 0 0 0 3px #26352b,4px 4px 0 #05090c}
+.terminal h2{font-size:.8rem;color:var(--green);letter-spacing:.1em;margin:0 0 12px}
+.cipher{font-family:"Courier New",monospace;font-weight:bold;font-size:clamp(1.05rem,4vw,1.5rem);letter-spacing:.1em;color:var(--amber);text-align:center;overflow-wrap:anywhere;margin:14px 0;text-shadow:2px 2px #5a4224}
+.small{font-size:.85rem;color:#b7c1a5;line-height:1.85}
+.question{font-weight:bold;line-height:1.8;margin:16px 0 10px;color:#f4e8b0}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(34px,1fr));gap:3px;max-width:370px;margin:14px auto}
+.cell{padding:10px 2px;text-align:center;border:2px solid #8d9871;background:#26372b;color:#dce7a1;font-family:"Courier New",monospace;font-size:1.1rem;box-shadow:2px 2px 0 #080e0b}
+button,input{font:inherit}
+button{cursor:pointer;border:3px solid #b3b48c;background:#354632;color:#f3edcf;padding:11px 13px;box-shadow:3px 3px 0 #05090c;border-radius:0}
+button:hover{background:#52683b;color:#fff8c9;transform:translate(-1px,-1px);box-shadow:4px 4px 0 #05090c}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #05090c}
+button:focus-visible,input:focus-visible{outline:3px dashed var(--amber);outline-offset:3px}
+.primary{background:#526b32;border-color:#c4d86a;color:#fff8d0}
+.input{width:100%;padding:12px;background:#080f10;color:#e5f1b2;border:3px solid #82916a;border-radius:0;margin:8px 0;box-shadow:inset 3px 3px #020606}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.feedback{min-height:1.8em;color:var(--amber);margin-top:13px;white-space:pre-line;font-size:.9rem}
+.progress{height:12px;background:#080f10;border:2px solid #75835f;overflow:hidden;margin-top:15px}
+.bar{height:100%;width:0;background:repeating-linear-gradient(90deg,#9bbc0f 0 8px,#789b0b 8px 10px);transition:width .3s}
+.footer{text-align:center;color:#8e9c82;font-size:.75rem;margin:15px 0}
+@media(max-width:480px){.cell{font-size:1rem;padding:8px 1px}.story{font-size:.88rem}}
 </style>
 </head>
 <body><main>
-<header><div class="eyebrow">CLASSIFIED / PROJECT ASTERION</div><h1>星喰い研究所：極限暗号事件</h1><p class="sub">全5段階。ヒント・救済なし。記録・推理・計算だけで突破せよ。</p></header>
+<header><div class="eyebrow">★ 8-BIT MYSTERY ADVENTURE ★</div><h1>星喰い研究所<br>〜極限暗号事件〜</h1><p class="sub">レトロな研究所を探索し、5つの謎を解き明かせ！</p></header>
 <section class="panel">
 <div class="status"><span id="stage">STAGE 1 / 5</span><span id="rate">解読率 0%</span><span id="attempts">入力回数 0</span></div>
 <div class="story" id="story"></div><div class="terminal" id="terminal"></div><div id="puzzle"></div>
 <div class="feedback" id="feedback" aria-live="polite"></div><div class="progress"><div class="bar" id="bar"></div></div>
-</section><div class="footer">ヒント機能なし。最終段階では前の4つの答えが必要になる。</div>
+</section><div class="footer">NO HINTS / CONTINUE YOUR INVESTIGATION</div>
 </main>
 <script>
 const levels=[
@@ -36,6 +62,6 @@ function render(){
  $("submit").addEventListener("click",check);$("answer").addEventListener("keydown",e=>{if(e.key==="Enter")check()});$("answer").focus();
 }
 function check(){let value=$("answer").value.trim().toUpperCase().replace(/\s+/g,"");attempts++;$("attempts").textContent="入力回数 "+attempts;const answer=stage===4?levels[4].correct:levels[stage].answer;if(value===answer){$("feedback").textContent="認証成功。記録を保存した。";$("submit").disabled=true;$("answer").disabled=true;if(stage<4){setTimeout(()=>{stage++;render()},900)}else{setTimeout(win,800)}}else{$("feedback").textContent="認証失敗。条件を読み直し、別の可能性を検証せよ。";$("answer").select()}}
-function win(){$("stage").textContent="CASE CLOSED";$("rate").textContent="解読率 100%";$("bar").style.width="100%";$("story").textContent="すべての認証を突破した。星喰い研究所の中枢が停止し、封鎖されていた出口が開いた。\n君は全記録を解読した。";$("terminal").innerHTML='<h2>PROJECT ASTERION — COMPLETE</h2><div class="cipher">✦ PERFECT DECRYPTION ✦</div><p class="small">全5段階クリア。君の推理力が研究所の最終防壁を突破した。</p>';$("puzzle").innerHTML='<button class="primary" id="restart">最初から再挑戦</button>';$("feedback").textContent="事件解決。入力回数："+attempts+"回";$("restart").addEventListener("click",()=>{stage=0;attempts=0;render()})}
+function win(){$("stage").textContent="CASE CLOSED";$("rate").textContent="解読率 100%";$("bar").style.width="100%";$("story").textContent="すべての認証を突破した。星喰い研究所の中枢が停止し、封鎖されていた出口が開いた。\n君は全記録を解読した。";$("terminal").innerHTML='<h2>GAME CLEAR — CONGRATULATIONS</h2><div class="cipher">✦ PERFECT DECRYPTION ✦</div><p class="small">全5段階クリア。君の推理力が研究所の最終防壁を突破した。</p>';$("puzzle").innerHTML='<button class="primary" id="restart">最初から再挑戦</button>';$("feedback").textContent="事件解決。入力回数："+attempts+"回";$("restart").addEventListener("click",()=>{stage=0;attempts=0;render()})}
 render();
 </script></body></html>
