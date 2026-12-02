@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>消えた星の研究所 | 謎解きゲーム</title>
+<style>
+:root{color-scheme:dark;--bg:#090e1c;--panel:#121d32;--line:#314563;--cyan:#73e5e2;--gold:#ffd477;--text:#edf4ff;--muted:#a8b8d0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#20365b 0,#0b1427 42%,#070b15 100%);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(760px,100%)}header{text-align:center;margin-bottom:22px}.eyebrow{color:var(--cyan);letter-spacing:.25em;font-size:.75rem}h1{font-size:clamp(2rem,6vw,3.2rem);margin:8px 0;text-shadow:0 0 24px #73e5e255}.sub{color:var(--muted);margin:0}
+.panel{background:linear-gradient(145deg,#17243b,#0e1729);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 20px 70px #0008}
+.status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:20px}
+.story{font-size:1.05rem;line-height:1.9;white-space:pre-line}.scene{border:1px solid #395274;background:#0a1426;border-radius:12px;padding:20px;margin:20px 0;text-align:center}.symbol{font-size:2.3rem;letter-spacing:.35em;color:var(--gold);margin:6px}
+.question{font-weight:700;margin:18px 0 12px}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+button{font:inherit;cursor:pointer;border:1px solid #486181;background:#1a2b46;color:var(--text);padding:13px 15px;border-radius:10px;transition:.15s}button:hover{border-color:var(--cyan);background:#223b59;transform:translateY(-1px)}button:focus-visible,input:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+input{width:100%;font:inherit;background:#091326;color:white;border:1px solid #486181;border-radius:10px;padding:13px;margin:8px 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.primary{background:#176b72;border-color:#55c9c7}.hint{background:transparent;color:var(--gold);border-color:#806c3e}.feedback{min-height:1.6em;color:var(--gold);margin-top:12px}.progress{height:6px;background:#26354c;border-radius:9px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:linear-gradient(90deg,#55c9c7,#ffd477);transition:width .3s}.footer{text-align:center;color:#8497b4;font-size:.8rem;margin-top:16px}
+@media(max-width:480px){.answers{grid-template-columns:1fr}.status{font-size:.8rem}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="eyebrow">A MINI MYSTERY / 001</div><h1>消えた星の研究所</h1><p class="sub">3つの謎を解き、閉ざされた研究所から脱出せよ。</p></header>
+<section class="panel">
+<div class="status"><span id="stage">STAGE 1 / 3</span><span id="progressText">解読率 0%</span></div>
+<div class="story" id="story"></div>
+<div class="scene" id="scene"></div>
+<div id="puzzle"></div>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+</section>
+<div class="footer">ヒントは各ステージで何度でも確認できます。答えを入力して研究所の謎を解こう。</div>
+</main>
+<script>
+const levels=[
+{story:"目を覚ますと、そこは無人の天体研究所。
+出口の扉には電子ロックがかかっている。机の上には、謎のメモが残されていた。",scene:'<div>机のメモ</div><div class="symbol">1 → 3 → 5 → ?</div><div>「規則を見つけろ」</div>',q:"扉のロックに入力する数字は？",type:"choice",choices:["6","7","8","9"],answer:"7",hint:"左から順番に、数字がいくつずつ増えているか考えよう。"},
+{story:"扉が開き、星図室に入った。
+壁には星の記号と短い文章がある。
+「北の光から、夜明けまで数えよ」",scene:'<div>壁に刻まれた星図</div><div class="symbol">★　★★　★★★</div><div>「星の数は、言葉の順番」</div>',q:"『ほし』をひらがなの五十音順で数字にすると？（ほ・しの順）",type:"input",answer:"30 12",hint:"五十音表で「ほ」と「し」が何番目かを数えよう。小さい「ゃゅょ」などは使わないよ。"},
+{story:"最後の部屋には、出口の前に古い端末がある。
+画面には研究所の記録が表示されていた。
+「答えは、ここまで解いた謎の中にある」",scene:'<div>端末の最終問題</div><div class="symbol">7　→　30　→　12</div><div>「最初の答えと、次の答えをつなげよ」</div>',q:"最後のパスコードを入力しよう。（数字を続けて入力）",type:"input",answer:"73012",hint:"これまでの答えを順番につなげてみよう。"}
+];
+let current=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const l=levels[current];$('stage').textContent='STAGE '+(current+1)+' / 3';$('progressText').textContent='解読率 '+Math.round(current/3*100)+'%';$('bar').style.width=(current/3*100)+'%';$('story').textContent=l.story;$('scene').innerHTML=l.scene;$('feedback').textContent='';
+ if(l.type==='choice'){$('puzzle').innerHTML='<div class="question">'+l.q+'</div><div class="answers">'+l.choices.map(c=>'<button data-answer="'+c+'">'+c+'</button>').join('')+'</div>';document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>check(b.dataset.answer)));}
+ else{$('puzzle').innerHTML='<div class="question">'+l.q+'</div><input id="answer" autocomplete="off" placeholder="答えを入力"><div class="actions"><button class="primary" id="submit">送信する</button><button class="hint" id="hint">ヒントを見る</button></div>';$('submit').addEventListener('click',()=>check($('answer').value));$('answer').addEventListener('keydown',e=>{if(e.key==='Enter')check($('answer').value)});$('hint').addEventListener('click',showHint);return;}
+ $('puzzle').innerHTML+='<div class="actions"><button class="hint" id="hint">ヒントを見る</button></div>';$('hint').addEventListener('click',showHint);
+}
+function showHint(){$('feedback').textContent='ヒント：'+levels[current].hint}
+function check(value){
+ const normalized=String(value).replace(/[　,、]/g,' ').trim().replace(/\s+/g,' ');
+ if(normalized===levels[current].answer){
+ $('feedback').textContent='正解！ ロックが解除された。';if(current<2){$('feedback').textContent+=' 次の部屋へ進もう。';setTimeout(()=>{current++;render()},850)}
+ else{setTimeout(win,650)}
+ }else{$('feedback').textContent='違うようだ……。メモをもう一度確認しよう。'}
+}
+function win(){$('stage').textContent='ALL CLEAR';$('progressText').textContent='解読率 100%';$('bar').style.width='100%';$('story').textContent='すべてのロックが解除された。\n研究所の扉が開き、星空の下へ脱出成功！';$('scene').innerHTML='<div class="symbol">✦ MISSION COMPLETE ✦</div><div>君は研究所の秘密を解き明かした。</div>';$('puzzle').innerHTML='<button class="primary" id="restart">最初から遊ぶ</button>';$('restart').addEventListener('click',()=>{current=0;render()});$('feedback').textContent='脱出成功！ おめでとう！'}
+render();
+</script>
+</body>
+</html>
